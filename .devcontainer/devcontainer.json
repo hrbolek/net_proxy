@@ -1,0 +1,13 @@
+{
+  "name": "app-proxy (compose)",
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "web",
+  "workspaceFolder": "/workspace",
+  "overrideCommand": false,
+  "forwardPorts": [8080],
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": { "extensions": ["ms-dotnettools.csharp"] }
+  },
+  "postCreateCommand": "dotnet restore src/AppProxy.Web/AppProxy.Web.csproj || true"
+}
